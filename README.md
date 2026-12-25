@@ -1,71 +1,85 @@
 # 🇩🇪 Deutsche Lingo
 
-A Flutter quiz app for practicing everyday language skills, aimed at international students navigating university life, bureaucracy, work, and housing abroad.
+A modern Flutter quiz application designed for practicing German language skills, specifically tailored for international students and expats navigating university life, bureaucracy, job search, housing, and daily life in Germany.
 
-> **Note:** The current question set and text-to-speech target **Italian** (`it-IT`) — covering real-life scenarios like the *permesso di soggiorno*, *codice fiscale*, and job interviews. German content is planned (hence the name!).
+---
 
 ## ✨ Features
 
-- 📝 **20 scenario-based multiple-choice questions** across 5 categories:
-  University & Enrollment · Bureaucracy & Visa · Job Search & Work · Housing & Daily Life · Social & Networking
-- 🌐 **Toggleable English translations** for questions, answers, and explanations
-- 🔊 **Text-to-speech pronunciation** of the correct phrase after each answer (via `flutter_tts`)
-- 🗣️ **Phonetic pronunciation guides** (e.g. *per-MES-so di sog-GIOR-no*)
-- ✅ **Instant feedback** with explanations, then auto-advance after 4 seconds
-- 📊 **Progress bar and score tracking** with a results screen at the end
+- 📝 **20 Authentic German Scenario-Based Questions** across 5 core categories:
+  - 🎓 **Universität & Einschreibung** (University enrollment, *Prüfungsamt*, *Matrikelnummer*, lectures, scholarships)
+  - 🏛️ **Bürokratie & Visum** (*Aufenthaltstitel*, *Anmeldung* at Bürgeramt, Behörde appointments)
+  - 💼 **Arbeit & Jobsuche** (Part-time jobs, *Lebenslauf*, *Vorstellungsgespräch*, *Praktikum*, contracts)
+  - 🏠 **Wohnen & Alltag** (*WG-Zimmer*, *Warmmiete*, *Girokonto*, health insurance, *Deutschlandticket*)
+  - 🤝 **Soziales & Begrüßung** (German greetings, language learning phrases)
+- 🌐 **Toggleable English Translations** for all questions, options, and explanations.
+- 🔊 **German Text-to-Speech (TTS)**: Automatic native audio playback (`de-DE`) of the correct phrase after answering (powered by `flutter_tts`).
+- 🗣️ **Phonetic Pronunciation Guides** (e.g., *Ish bin In-for-MA-tik-shto0-dent*).
+- ✅ **Instant Interactive Feedback** with detailed explanations and auto-advancement.
+- 📊 **Progress Bar & Dynamic Score Tracking** with a full results breakdown.
+
+---
 
 ## 🏗️ Project Structure
 
 ```
 lib/
-  main.dart                    App entry point (LingoApp → ExamScreen)
-  exam_screen.dart             Quiz UI: question card, answer options, feedback
-  second_question_screen.dart  Alternate question screen
-  result_screen.dart           Final score summary
-  question_repository.dart     Question model + singleton question data source
-  audio_service.dart           Text-to-speech wrapper (flutter_tts)
+├── main.dart                    # App entry point (LingoApp → ExamScreen)
+├── exam_screen.dart             # Main Quiz UI: question card, answer options, feedback
+├── result_screen.dart           # Final score summary and grade calculation
+├── question_repository.dart     # German Question model & singleton repository (20 German scenarios)
+├── audio_service.dart           # German Text-to-Speech service (de-DE)
+└── second_question_screen.dart  # Additional quiz views
+
+test/
+├── question_repository_test.dart# Unit tests for German question data & TTS phrases
+└── widget_test.dart             # Flutter widget test suite
 ```
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart SDK ^3.9.2)
-- A device/emulator (Android, iOS, web, Windows, macOS, or Linux)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart SDK `^3.9.2`)
+- Android Studio / VS Code with Flutter extension
+- Android/iOS emulator or connected device
 
-### Run
+### Installation & Run
 
 ```bash
+# Clone the repository
 git clone https://github.com/fadelfffar/deutsche_lingo.git
 cd deutsche_lingo
+
+# Install dependencies
 flutter pub get
+
+# Run the app
 flutter run
 ```
 
-### Test
+### Run Tests
 
 ```bash
 flutter test
 ```
 
-## 📦 Key Dependencies
+---
+
+## 📦 Core Dependencies
 
 | Package | Purpose |
 |---|---|
-| `flutter_tts` | Text-to-speech playback of phrases |
-| `supabase_flutter` | Backend (planned — not yet wired up) |
-| `flutter_bloc` + `equatable` | State management (planned) |
-| `rive` | Animations (planned) |
-| `webview_flutter` | Embedded web content (planned) |
+| `flutter_tts` | German Text-to-speech audio synthesis (`de-DE`) |
+| `flutter_bloc` & `equatable` | State management infrastructure |
+| `supabase_flutter` | Backend integration |
+| `rive` | Interactive UI animations |
+| `webview_flutter` | Web views |
 
-## 🗺️ Roadmap
-
-- [ ] Add German question sets to match the app name
-- [ ] Move questions from hard-coded repository to Supabase
-- [ ] Adopt BLoC for state management
-- [ ] User accounts and score history
-- [ ] Rive animations for feedback
+---
 
 ## 📄 License
 
-No license specified yet — consider adding one (e.g., MIT).
+This project is open-source under the MIT License.
