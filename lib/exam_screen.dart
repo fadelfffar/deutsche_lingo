@@ -30,7 +30,7 @@ class _ExamScreenState extends State<ExamScreen> {
   @override
   void initState() {
     super.initState();
-    questions = QuestionRepository().getItalianQuestions();
+    questions = QuestionRepository().getGermanQuestions();
   }
 
   @override

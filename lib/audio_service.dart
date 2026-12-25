@@ -1,27 +1,3 @@
-// flutter_tts ^3.7.0
-/*
-import 'package:flutter_tts/flutter_tts.dart';
-
-class AudioService {
-  static final FlutterTts _flutterTts = FlutterTts();
-
-  static Future<void> init() async {
-    // Configure the player for Italian
-    await _flutterTts.setLanguage("it-IT");
-    await _flutterTts.setSpeechRate(0.5); // Slower rate for learning
-    await _flutterTts.setVolume(1.0);
-    await _flutterTts.setPitch(1.0);
-  }
-
-  static Future<void> play(String text) async {
-    // Ensure the language is set before playing
-    await _flutterTts.setLanguage("it-IT");
-    await _flutterTts.speak(text);
-  }
-}
-*/
-
-// flutter_tts ^4.2.3
 import 'package:flutter_tts/flutter_tts.dart';
 
 class AudioService {
@@ -35,11 +11,11 @@ class AudioService {
     // that completes when the speech is finished.
     await _flutterTts.awaitSpeakCompletion(true);
 
-    // Set language for the session
-    await _flutterTts.setLanguage("it-IT");
-    await _flutterTts.setSpeechRate(0.5); // Normal rate is 0.5
+    // Set language for German session
+    await _flutterTts.setLanguage("de-DE");
+    await _flutterTts.setSpeechRate(0.45); // Slower rate ideal for German language learning
     await _flutterTts.setVolume(1.0);
-    await _flutterTts.setPitch(1.0); // Normal pitch is 1.0
+    await _flutterTts.setPitch(1.0);
 
     _isInitialized = true;
   }
